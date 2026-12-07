@@ -5,6 +5,8 @@ require('dotenv').config();
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const authRoutes = require('./routes/auth');
+const preferenceRoutes = require('./routes/preference'); 
+const matchingRoutes = require('./routes/matching');
 
 const app = express();
 
@@ -12,6 +14,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/preferences', preferenceRoutes);
+app.use('/api/matching', matchingRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {

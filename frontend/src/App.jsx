@@ -1,7 +1,43 @@
-
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import Auth from './components/Auth';
+import Dashboard from './components/Dashboard';
 
 function App() {
+  const [showAuth, setShowAuth] = useState(false);
+  const [user, setUser] = useState(null);
+
+  const handleLogin = (loggedInUser) => {
+    setUser(loggedInUser);
+    setShowAuth(false);
+  };
+
+  if (showAuth) {
+    if (user) {
+  return (
+    <Dashboard
+      user={user}
+      onLogout={() => {
+        localStorage.removeItem('roomsync_token');
+        setUser(null);
+      }}
+    />
+  );
+}
+    return (
+      <div>
+        <button
+          onClick={() => setShowAuth(false)}
+          style={{ margin: '15px', cursor: 'pointer' }}
+        >
+          ← Back to Home
+        </button>
+
+        <Auth onLogin={handleLogin} />
+      </div>
+    );
+  }
+
   return (
     <div className="app">
 
@@ -20,9 +56,37 @@ function App() {
         </div>
 
         <div className="nav-actions">
-          <button className="login-btn">Log In</button>
-          <button className="signup-btn">Get Started ↗</button>
-        </div>
+  {user ? (
+    <>
+      <span>Welcome, {user.fullName}</span>
+      <button
+        className="login-btn"
+        onClick={() => {
+          localStorage.removeItem('roomsync_token');
+          setUser(null);
+        }}
+      >
+        Log Out
+      </button>
+    </>
+  ) : (
+    <>
+      <button
+        className="login-btn"
+        onClick={() => setShowAuth(true)}
+      >
+        Log In
+      </button>
+
+      <button
+        className="signup-btn"
+        onClick={() => setShowAuth(true)}
+      >
+        Get Started ↗
+      </button>
+    </>
+  )}
+</div>
       </nav>
 
       {/* Hero Section */}
@@ -47,9 +111,12 @@ function App() {
           </p>
 
           <div className="hero-buttons">
-            <button className="primary-btn">
-              Find My Roommate →
-            </button>
+            <button
+  className="primary-btn"
+  onClick={() => setShowAuth(true)}
+>
+  Find My Roommate →
+</button>
             <button className="secondary-btn">
               Explore Rooms
             </button>

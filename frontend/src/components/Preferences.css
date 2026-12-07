@@ -1,0 +1,112 @@
+
+.preferences-container {
+  min-height: 100vh;
+  background: #f7f6fc;
+  padding: 40px 20px;
+}
+
+.preferences-card {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.preferences-card h1 {
+  color: #29243a;
+  margin: 25px 0 10px;
+}
+
+.preferences-card > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #6c4ce3;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.preferences-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preferences-card form > label {
+  font-weight: 600;
+  color: #444;
+  margin-top: 8px;
+}
+
+.preferences-card input:not([type="checkbox"]),
+.preferences-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.budget-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.budget-fields label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #444;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #555;
+}
+
+.preferences-card form > button {
+  padding: 14px;
+  background: #6c4ce3;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.preferences-card form > button:disabled {
+  opacity: 0.7;
+}
+
+.preferences-message {
+  color: #27834b;
+  font-weight: 600;
+}
+
+@media (max-width: 550px) {
+  .budget-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .preferences-card {
+    padding: 22px;
+  }
+}

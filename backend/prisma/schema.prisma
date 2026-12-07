@@ -9,12 +9,33 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  fullName  String
-  email     String   @unique
-  password  String
-  role      String   @default("student")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String      @id @default(uuid())
+  fullName    String
+  email       String      @unique
+  password    String
+  role        String      @default("student")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  preferences Preference?
 }
 
+model Preference {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  city            String
+  area            String?
+  minBudget       Int
+  maxBudget       Int
+  accommodation   String
+  foodPreference  String
+  lifestyle       String
+  cleanliness     String
+  smoking         Boolean  @default(false)
+  pets            Boolean  @default(false)
+  roomSharing     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
