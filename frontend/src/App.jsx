@@ -1,29 +1,62 @@
+
 import { useState } from 'react';
 import './App.css';
+
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
+import Preferences from './components/Preferences';
+import Matching from './components/Matching';
 
 function App() {
   const [showAuth, setShowAuth] = useState(false);
   const [user, setUser] = useState(null);
+  const [showPreferences, setShowPreferences] = useState(false);
+  const [showMatching, setShowMatching] = useState(false);
 
   const handleLogin = (loggedInUser) => {
     setUser(loggedInUser);
     setShowAuth(false);
   };
 
+  // Show pages for logged-in users
+  if (user) {
+
+    // Preferences page
+    if (showPreferences) {
+      return (
+        <Preferences
+          onBack={() => setShowPreferences(false)}
+        />
+      );
+    }
+
+    // Matching page
+    if (showMatching) {
+      return (
+        <Matching
+          onBack={() => setShowMatching(false)}
+        />
+      );
+    }
+
+    // Dashboard page
+    return (
+      <Dashboard
+        user={user}
+        onPreferences={() => setShowPreferences(true)}
+        onMatching={() => setShowMatching(true)}
+        onLogout={() => {
+          localStorage.removeItem('roomsync_token');
+          setUser(null);
+          setShowPreferences(false);
+          setShowMatching(false);
+        }}
+      />
+    );
+  }
+
+  // Login / Register page
   if (showAuth) {
-    if (user) {
-  return (
-    <Dashboard
-      user={user}
-      onLogout={() => {
-        localStorage.removeItem('roomsync_token');
-        setUser(null);
-      }}
-    />
-  );
-}
     return (
       <div>
         <button
@@ -38,6 +71,7 @@ function App() {
     );
   }
 
+  // Landing page
   return (
     <div className="app">
 
@@ -56,37 +90,37 @@ function App() {
         </div>
 
         <div className="nav-actions">
-  {user ? (
-    <>
-      <span>Welcome, {user.fullName}</span>
-      <button
-        className="login-btn"
-        onClick={() => {
-          localStorage.removeItem('roomsync_token');
-          setUser(null);
-        }}
-      >
-        Log Out
-      </button>
-    </>
-  ) : (
-    <>
-      <button
-        className="login-btn"
-        onClick={() => setShowAuth(true)}
-      >
-        Log In
-      </button>
+          {user ? (
+            <>
+              <span>Welcome, {user.fullName}</span>
+              <button
+                className="login-btn"
+                onClick={() => {
+                  localStorage.removeItem('roomsync_token');
+                  setUser(null);
+                }}
+              >
+                Log Out
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                className="login-btn"
+                onClick={() => setShowAuth(true)}
+              >
+                Log In
+              </button>
 
-      <button
-        className="signup-btn"
-        onClick={() => setShowAuth(true)}
-      >
-        Get Started ↗
-      </button>
-    </>
-  )}
-</div>
+              <button
+                className="signup-btn"
+                onClick={() => setShowAuth(true)}
+              >
+                Get Started ↗
+              </button>
+            </>
+          )}
+        </div>
       </nav>
 
       {/* Hero Section */}
@@ -112,11 +146,12 @@ function App() {
 
           <div className="hero-buttons">
             <button
-  className="primary-btn"
-  onClick={() => setShowAuth(true)}
->
-  Find My Roommate →
-</button>
+              className="primary-btn"
+              onClick={() => setShowAuth(true)}
+            >
+              Find My Roommate →
+            </button>
+
             <button className="secondary-btn">
               Explore Rooms
             </button>
@@ -129,6 +164,7 @@ function App() {
               <span>S</span>
               <span>+</span>
             </div>
+
             <p>
               <strong>Better matches, better living.</strong>
               <br />
@@ -149,7 +185,9 @@ function App() {
 
             <div className="profile-avatar">R</div>
             <h3>Meet Rahul</h3>
-            <p className="profile-location">📍 Nagpur, Maharashtra</p>
+            <p className="profile-location">
+              📍 Nagpur, Maharashtra
+            </p>
 
             <div className="match-score">
               <strong>94%</strong>
@@ -166,7 +204,9 @@ function App() {
               <span>✓ Same location</span>
             </div>
 
-            <button className="connect-btn">View Profile →</button>
+            <button className="connect-btn">
+              View Profile →
+            </button>
           </div>
 
           <div className="floating-card small-card">
@@ -212,7 +252,9 @@ function App() {
             <div>
               <label>LOOKING FOR</label>
               <select defaultValue="">
-                <option value="" disabled>Select preference</option>
+                <option value="" disabled>
+                  Select preference
+                </option>
                 <option>Roommate</option>
                 <option>Shared Room</option>
                 <option>Accommodation</option>
@@ -220,7 +262,9 @@ function App() {
             </div>
           </div>
 
-          <button className="search-btn">Search →</button>
+          <button className="search-btn">
+            Search →
+          </button>
         </div>
       </section>
 
@@ -274,7 +318,7 @@ function App() {
         </div>
       </section>
 
-      {/* How it works */}
+      {/* How It Works */}
       <section className="how-section" id="how-it-works">
         <div className="section-heading">
           <span className="eyebrow">SIMPLE PROCESS</span>
@@ -285,19 +329,25 @@ function App() {
           <div className="step-card">
             <span className="step-number">01</span>
             <h3>Create your profile</h3>
-            <p>Share your budget, location and living preferences.</p>
+            <p>
+              Share your budget, location and living preferences.
+            </p>
           </div>
 
           <div className="step-card">
             <span className="step-number">02</span>
             <h3>Discover your matches</h3>
-            <p>Explore compatible roommates recommended by RoomSync.</p>
+            <p>
+              Explore compatible roommates recommended by RoomSync.
+            </p>
           </div>
 
           <div className="step-card">
             <span className="step-number">03</span>
             <h3>Connect and move in</h3>
-            <p>Connect with people and find your ideal shared space.</p>
+            <p>
+              Connect with people and find your ideal shared space.
+            </p>
           </div>
         </div>
       </section>
@@ -308,12 +358,13 @@ function App() {
           <span className="logo-icon">R</span>
           RoomSync<span className="dot">.</span>
         </a>
+
         <p>Find your space. Find your people.</p>
         <span>© 2026 RoomSync. All rights reserved.</span>
       </footer>
 
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
