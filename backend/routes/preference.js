@@ -6,6 +6,30 @@ const authMiddleware = require('../middleware/authMiddleware');
 const router = express.Router();
 const prisma = new PrismaClient();
 
+// Fetch saved roommate preferences
+router.get('/', authMiddleware, async (req, res) => {
+  try {
+    const preference = await prisma.preference.findUnique({
+      where: {
+        userId: req.userId
+      }
+    });
+
+    return res.status(200).json({
+      success: true,
+      preference
+    });
+  } catch (error) {
+    console.error('Fetch preferences error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Could not fetch preferences.'
+    });
+  }
+});
+
+
 // Save or update roommate preferences
 router.post('/', authMiddleware, async (req, res) => {
   try {

@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import API from '../services/api';
 import './Preferences.css';
 
@@ -21,6 +21,52 @@ function Preferences({ onBack }) {
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState('');
   const [loading, setLoading] = useState(false);
+  const [fetchingPreferences, setFetchingPreferences] = useState(true);
+
+  // Load previously saved preferences
+  useEffect(() => {
+    const fetchPreferences = async () => {
+      try {
+        const token = localStorage.getItem('roomsync_token');
+
+        const response = await API.get('/preferences', {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const preference = response.data.preference;
+
+        if (preference) {
+          setFormData({
+            city: preference.city || '',
+            area: preference.area || '',
+            minBudget: String(preference.minBudget ?? ''),
+            maxBudget: String(preference.maxBudget ?? ''),
+            accommodation: preference.accommodation || 'Flat',
+            foodPreference: preference.foodPreference || 'Vegetarian',
+            lifestyle: preference.lifestyle || 'Early Bird',
+            cleanliness: preference.cleanliness || 'High',
+            smoking: preference.smoking ?? false,
+            pets: preference.pets ?? false,
+            roomSharing: preference.roomSharing || 'Shared'
+          });
+        }
+      } catch (error) {
+        console.error('Fetch preferences error:', error);
+
+        setMessage(
+          error.response?.data?.message ||
+          'Unable to load saved preferences.'
+        );
+        setMessageType('error');
+      } finally {
+        setFetchingPreferences(false);
+      }
+    };
+
+    fetchPreferences();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -73,13 +119,18 @@ function Preferences({ onBack }) {
         }
       );
 
-      setMessage(response.data.message || 'Your preferences have been saved successfully.');
+      setMessage(
+        response.data.message ||
+        'Your preferences have been saved successfully.'
+      );
+
       setMessageType('success');
     } catch (error) {
       setMessage(
         error.response?.data?.message ||
         'Unable to save preferences. Please try again.'
       );
+
       setMessageType('error');
     } finally {
       setLoading(false);
@@ -365,10 +416,17 @@ function Preferences({ onBack }) {
             <button
               type="submit"
               className="preferences-submit"
-              disabled={loading}
+              disabled={loading || fetchingPreferences}
             >
-              {loading ? 'Saving your preferences...' : 'Save My Preferences'}
-              {!loading && <span aria-hidden="true">→</span>}
+              {fetchingPreferences
+                ? 'Loading your preferences...'
+                : loading
+                  ? 'Saving your preferences...'
+                  : 'Save My Preferences'}
+
+              {!loading && !fetchingPreferences && (
+                <span aria-hidden="true">→</span>
+              )}
             </button>
           </div>
         </form>
