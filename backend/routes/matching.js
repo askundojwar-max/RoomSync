@@ -8,6 +8,39 @@ const { buildKnowledgeContext } = require('../services/ragService');
 
 const router = express.Router();
 const prisma = new PrismaClient();
+// Notify n8n when roommate matches are generated
+const notifyN8n = async (matchCount) => {
+  const webhookUrl = process.env.N8N_WEBHOOK_URL;
+
+  if (!webhookUrl) {
+    console.log('n8n webhook URL is not configured.');
+    return;
+  }
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        event: 'roommate_match_generated',
+        matchCount,
+        source: 'RoomSync',
+        timestamp: new Date().toISOString()
+      }),
+      signal: AbortSignal.timeout(5000)
+    });
+
+    if (!response.ok) {
+      console.error('n8n webhook returned:', response.status);
+    } else {
+      console.log('n8n notification sent successfully.');
+    }
+  } catch (error) {
+    console.error('n8n notification failed:', error.message);
+  }
+};
 
 // Calculate budget compatibility
 const calculateBudgetScore = (user, candidate) => {
@@ -305,6 +338,9 @@ router.get('/', authMiddleware, async (req, res) => {
             : []
       };
     });
+
+        // Trigger n8n automation
+    await notifyN8n(finalMatches.length);
 
     res.status(200).json({
       success: true,
