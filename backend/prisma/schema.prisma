@@ -39,3 +39,13 @@ model Preference {
 
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
+model AiUsageLog {
+  id           String   @id @default(uuid())
+  feature      String
+  model        String
+  status       String
+  durationMs   Int
+  errorMessage String?
+  createdAt    DateTime @default(now())
+}
