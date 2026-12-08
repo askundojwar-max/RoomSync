@@ -1,20 +1,51 @@
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #17233f;
-  background: #ffffff;
+  font-family: 'Nunito Sans', sans-serif;
+  color: #124653;
+  background: #F6E9D8;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --cream: #F6E9D8;
+  --orange: #F28C19;
+  --teal: #124653;
+  --gold: #E7B85B;
+  --sage: #A8B99A;
+  --white: #FFFCF7;
+  --muted: #81766B;
+  --heading-font: 'Playfair Display', serif;
+  --body-font: 'Nunito Sans', sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  font-family: var(--body-font);
+  background: var(--cream);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
 }

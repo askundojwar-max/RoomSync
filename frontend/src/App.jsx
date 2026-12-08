@@ -1,4 +1,5 @@
 
+
 import { useState } from 'react';
 import './App.css';
 
@@ -6,6 +7,392 @@ import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import Preferences from './components/Preferences';
 import Matching from './components/Matching';
+
+/* =====================================
+   ROOMSYNC LOGO
+===================================== */
+
+function RoomSyncLogo() {
+  return (
+    <span className="roomsync-logo">
+      <svg
+        viewBox="0 0 64 64"
+        className="roomsync-mark"
+        aria-hidden="true"
+      >
+        <path
+          d="M32 5 9 26v29h46V26L32 5Z"
+          fill="none"
+          stroke="#F28C19"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+
+        <path d="M23 55V35h18v20Z" fill="#124653" />
+
+        <path
+          d="M8 48C18 45 24 49 29 58 17 60 10 56 8 48Z"
+          fill="#6F9474"
+        />
+
+        <path
+          d="M56 48C46 45 40 49 35 58c12 2 19-2 21-10Z"
+          fill="#6F9474"
+        />
+
+        <path
+          d="M32 12v13M25 26h14"
+          stroke="#F28C19"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <span className="roomsync-wordmark">
+        Room<span>Sync</span>
+      </span>
+    </span>
+  );
+}
+
+/* =====================================
+   LANDING PAGE
+===================================== */
+
+function LandingPage({ onLogin }) {
+  return (
+    <div className="app" id="home">
+
+      {/* Navigation */}
+      <nav className="navbar">
+        <a href="#home" className="logo">
+          <RoomSyncLogo />
+        </a>
+
+        <div className="nav-links">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#about">About</a>
+        </div>
+
+        <div className="nav-actions">
+          <button
+            className="login-btn"
+            onClick={onLogin}
+          >
+            Log In
+          </button>
+
+          <button
+            className="signup-btn"
+            onClick={onLogin}
+          >
+            Get Started <span>↗</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="hero">
+
+        <div className="hero-content">
+
+          <div className="tag">
+            <span className="tag-dot"></span>
+            A BETTER WAY TO FIND YOUR ROOMMATE
+          </div>
+
+          <h1>
+            Find your space.
+            <br />
+            Find your <span>people.</span>
+          </h1>
+
+          <p className="hero-description">
+            Finding the right roommate is about more than
+            sharing rent. Discover people whose lifestyle,
+            budget and everyday habits feel right for you.
+          </p>
+
+          <div className="hero-buttons">
+            <button
+              className="primary-btn"
+              onClick={onLogin}
+            >
+              Find My Roommate <span>→</span>
+            </button>
+
+            <a href="#features" className="secondary-btn">
+              Discover RoomSync
+            </a>
+          </div>
+
+          <div className="trust-info">
+            <div className="trust-icon">
+              <span>✿</span>
+            </div>
+
+            <p>
+              <strong>Better matches. Happier living.</strong>
+              <br />
+              Designed for students and professionals.
+            </p>
+          </div>
+
+        </div>
+
+        {/* Hero Illustration */}
+        <div className="hero-visual">
+
+          <div className="visual-circle"></div>
+
+          <div className="floating-card main-card">
+
+            <div className="card-top">
+              <span className="match-label">
+                A BETTER WAY TO LIVE
+              </span>
+              <span className="online-dot"></span>
+            </div>
+
+            <div className="profile-avatar">
+              <span>⌂</span>
+            </div>
+
+            <h3>Find your kind of people.</h3>
+
+            <p className="profile-location">
+              Shared values. Compatible lifestyles.
+            </p>
+
+            <div className="match-score">
+              <strong>✿</strong>
+              <span>Meaningful connections</span>
+            </div>
+
+            <div className="progress-bar">
+              <div></div>
+            </div>
+
+            <div className="match-details">
+              <span>✓ Lifestyle compatibility</span>
+              <span>✓ Budget preferences</span>
+              <span>✓ Living habits</span>
+            </div>
+
+          </div>
+
+          <div className="floating-card small-card">
+            <span className="small-icon">🌿</span>
+
+            <div>
+              <strong>A place to belong</strong>
+              <p>Make shared living feel like home.</p>
+            </div>
+          </div>
+
+          <div className="floating-card ai-card">
+            ✦ AI-Powered Matching
+          </div>
+
+        </div>
+      </section>
+
+      {/* Brand Message */}
+      <section className="brand-message">
+        <span className="eyebrow">WELCOME TO ROOMSYNC</span>
+
+        <h2>
+          Every space blooms with the right company.
+        </h2>
+
+        <p>
+          Because the right people can turn an ordinary
+          living space into a place that feels like home.
+        </p>
+      </section>
+
+      {/* Features */}
+      <section
+        className="features-section"
+        id="features"
+      >
+        <div className="section-heading">
+
+          <span className="eyebrow">
+            WHY ROOMSYNC?
+          </span>
+
+          <h2>
+            More than just finding a room.
+          </h2>
+
+          <p>
+            A thoughtful approach to finding people
+            who make shared living comfortable.
+          </p>
+
+        </div>
+
+        <div className="feature-grid">
+
+          <div className="feature-card">
+            <div className="feature-icon orange">
+              ✦
+            </div>
+
+            <h3>AI-Powered Matching</h3>
+
+            <p>
+              Discover compatible roommates through
+              intelligent preference-based recommendations.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon blue">
+              ⌂
+            </div>
+
+            <h3>Preference-Based Discovery</h3>
+
+            <p>
+              Find people based on your budget,
+              location and accommodation preferences.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon green">
+              ♧
+            </div>
+
+            <h3>Lifestyle Compatibility</h3>
+
+            <p>
+              Compare cleanliness, food habits,
+              sleep schedules and everyday routines.
+            </p>
+          </div>
+
+          <div className="feature-card">
+            <div className="feature-icon purple">
+              ♡
+            </div>
+
+            <h3>Meaningful Connections</h3>
+
+            <p>
+              Understand compatibility and start
+              conversations with potential roommates.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section
+        className="how-section"
+        id="how-it-works"
+      >
+
+        <div className="section-heading">
+          <span className="eyebrow">
+            A SIMPLE PROCESS
+          </span>
+
+          <h2>
+            Your next chapter starts here.
+          </h2>
+        </div>
+
+        <div className="steps-grid">
+
+          <div className="step-card">
+            <span className="step-number">01</span>
+
+            <h3>Create your profile</h3>
+
+            <p>
+              Tell us about your location,
+              budget and living preferences.
+            </p>
+          </div>
+
+          <div className="step-card">
+            <span className="step-number">02</span>
+
+            <h3>Discover your matches</h3>
+
+            <p>
+              Explore compatible roommates
+              recommended by RoomSync.
+            </p>
+          </div>
+
+          <div className="step-card">
+            <span className="step-number">03</span>
+
+            <h3>Find your connection</h3>
+
+            <p>
+              Understand your compatibility
+              and discover the right living partner.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="cta-section">
+
+        <span className="cta-flower">✿</span>
+
+        <h2>
+          Your next home starts with the right people.
+        </h2>
+
+        <p>
+          Start discovering compatible roommates
+          with RoomSync.
+        </p>
+
+        <button
+          className="primary-btn"
+          onClick={onLogin}
+        >
+          Get Started <span>→</span>
+        </button>
+
+      </section>
+
+      {/* Footer */}
+      <footer id="about">
+
+        <a href="#home" className="logo footer-logo">
+          <RoomSyncLogo />
+        </a>
+
+        <p>
+          Every space blooms with the right company.
+        </p>
+
+        <span>
+          © 2026 RoomSync. All rights reserved.
+        </span>
+
+      </footer>
+
+    </div>
+  );
+}
+
+/* =====================================
+   MAIN APP
+===================================== */
 
 function App() {
   const [showAuth, setShowAuth] = useState(false);
@@ -18,28 +405,26 @@ function App() {
     setShowAuth(false);
   };
 
-  // Show pages for logged-in users
+  // Preferences page
+  if (user && showPreferences) {
+    return (
+      <Preferences
+        onBack={() => setShowPreferences(false)}
+      />
+    );
+  }
+
+  // Matching page
+  if (user && showMatching) {
+    return (
+      <Matching
+        onBack={() => setShowMatching(false)}
+      />
+    );
+  }
+
+  // Dashboard
   if (user) {
-
-    // Preferences page
-    if (showPreferences) {
-      return (
-        <Preferences
-          onBack={() => setShowPreferences(false)}
-        />
-      );
-    }
-
-    // Matching page
-    if (showMatching) {
-      return (
-        <Matching
-          onBack={() => setShowMatching(false)}
-        />
-      );
-    }
-
-    // Dashboard page
     return (
       <Dashboard
         user={user}
@@ -47,6 +432,7 @@ function App() {
         onMatching={() => setShowMatching(true)}
         onLogout={() => {
           localStorage.removeItem('roomsync_token');
+
           setUser(null);
           setShowPreferences(false);
           setShowMatching(false);
@@ -55,315 +441,29 @@ function App() {
     );
   }
 
-  // Login / Register page
+  // Authentication
   if (showAuth) {
     return (
-      <div>
+      <div className="auth-page-wrapper">
+
         <button
+          className="auth-back-button"
           onClick={() => setShowAuth(false)}
-          style={{ margin: '15px', cursor: 'pointer' }}
         >
           ← Back to Home
         </button>
 
         <Auth onLogin={handleLogin} />
+
       </div>
     );
   }
 
   // Landing page
   return (
-    <div className="app">
-
-      {/* Navigation */}
-      <nav className="navbar">
-        <a href="#" className="logo">
-          <span className="logo-icon">R</span>
-          RoomSync<span className="dot">.</span>
-        </a>
-
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#about">About</a>
-        </div>
-
-        <div className="nav-actions">
-          {user ? (
-            <>
-              <span>Welcome, {user.fullName}</span>
-              <button
-                className="login-btn"
-                onClick={() => {
-                  localStorage.removeItem('roomsync_token');
-                  setUser(null);
-                }}
-              >
-                Log Out
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                className="login-btn"
-                onClick={() => setShowAuth(true)}
-              >
-                Log In
-              </button>
-
-              <button
-                className="signup-btn"
-                onClick={() => setShowAuth(true)}
-              >
-                Get Started ↗
-              </button>
-            </>
-          )}
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="hero" id="home">
-        <div className="hero-content">
-
-          <div className="tag">
-            <span className="tag-dot"></span>
-            SMARTER LIVING STARTS HERE
-          </div>
-
-          <h1>
-            Find your space.
-            <br />
-            Find your <span>people.</span>
-          </h1>
-
-          <p className="hero-description">
-            Finding a roommate shouldn't feel like a gamble.
-            Discover compatible people and shared spaces
-            that match your lifestyle, budget and preferences.
-          </p>
-
-          <div className="hero-buttons">
-            <button
-              className="primary-btn"
-              onClick={() => setShowAuth(true)}
-            >
-              Find My Roommate →
-            </button>
-
-            <button className="secondary-btn">
-              Explore Rooms
-            </button>
-          </div>
-
-          <div className="trust-info">
-            <div className="avatar-stack">
-              <span>A</span>
-              <span>R</span>
-              <span>S</span>
-              <span>+</span>
-            </div>
-
-            <p>
-              <strong>Better matches, better living.</strong>
-              <br />
-              Made for students and professionals.
-            </p>
-          </div>
-        </div>
-
-        {/* Hero Visual */}
-        <div className="hero-visual">
-          <div className="visual-circle"></div>
-
-          <div className="floating-card main-card">
-            <div className="card-top">
-              <span className="match-label">YOUR MATCH</span>
-              <span className="online-dot"></span>
-            </div>
-
-            <div className="profile-avatar">R</div>
-            <h3>Meet Rahul</h3>
-            <p className="profile-location">
-              📍 Nagpur, Maharashtra
-            </p>
-
-            <div className="match-score">
-              <strong>94%</strong>
-              <span>Compatibility</span>
-            </div>
-
-            <div className="progress-bar">
-              <div></div>
-            </div>
-
-            <div className="match-details">
-              <span>✓ Similar lifestyle</span>
-              <span>✓ Budget compatible</span>
-              <span>✓ Same location</span>
-            </div>
-
-            <button className="connect-btn">
-              View Profile →
-            </button>
-          </div>
-
-          <div className="floating-card small-card">
-            <span className="small-icon">⌂</span>
-            <div>
-              <strong>Your ideal space</strong>
-              <p>Find rooms that fit your budget</p>
-            </div>
-          </div>
-
-          <div className="floating-card ai-card">
-            ✦ AI-Powered Matching
-          </div>
-        </div>
-      </section>
-
-      {/* Search Section */}
-      <section className="search-section">
-        <div className="search-heading">
-          <h2>Start your search</h2>
-          <p>Tell us what you're looking for.</p>
-        </div>
-
-        <div className="search-box">
-          <div className="search-field">
-            <span>📍</span>
-            <div>
-              <label>LOCATION</label>
-              <input placeholder="Enter preferred city" />
-            </div>
-          </div>
-
-          <div className="search-field">
-            <span>₹</span>
-            <div>
-              <label>MONTHLY BUDGET</label>
-              <input placeholder="e.g. 8,000 - 12,000" />
-            </div>
-          </div>
-
-          <div className="search-field">
-            <span>⌂</span>
-            <div>
-              <label>LOOKING FOR</label>
-              <select defaultValue="">
-                <option value="" disabled>
-                  Select preference
-                </option>
-                <option>Roommate</option>
-                <option>Shared Room</option>
-                <option>Accommodation</option>
-              </select>
-            </div>
-          </div>
-
-          <button className="search-btn">
-            Search →
-          </button>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="features-section" id="features">
-        <div className="section-heading">
-          <span className="eyebrow">WHY ROOMSYNC?</span>
-          <h2>More than just finding a room.</h2>
-          <p>
-            A smarter way to find people and spaces
-            that feel right for you.
-          </p>
-        </div>
-
-        <div className="feature-grid">
-          <div className="feature-card">
-            <div className="feature-icon blue">✦</div>
-            <h3>AI-Powered Matching</h3>
-            <p>
-              Find compatible roommates based on your
-              habits, interests and lifestyle preferences.
-            </p>
-          </div>
-
-          <div className="feature-card">
-            <div className="feature-icon purple">⌂</div>
-            <h3>Shared Accommodation</h3>
-            <p>
-              Explore available rooms and properties
-              that fit your location and budget.
-            </p>
-          </div>
-
-          <div className="feature-card">
-            <div className="feature-icon green">♧</div>
-            <h3>Lifestyle Compatibility</h3>
-            <p>
-              Compare cleanliness, sleep schedules,
-              food habits and everyday routines.
-            </p>
-          </div>
-
-          <div className="feature-card">
-            <div className="feature-icon orange">♡</div>
-            <h3>Meaningful Connections</h3>
-            <p>
-              Connect with potential roommates and
-              make shared living easier.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="how-section" id="how-it-works">
-        <div className="section-heading">
-          <span className="eyebrow">SIMPLE PROCESS</span>
-          <h2>Your next chapter starts in 3 steps.</h2>
-        </div>
-
-        <div className="steps-grid">
-          <div className="step-card">
-            <span className="step-number">01</span>
-            <h3>Create your profile</h3>
-            <p>
-              Share your budget, location and living preferences.
-            </p>
-          </div>
-
-          <div className="step-card">
-            <span className="step-number">02</span>
-            <h3>Discover your matches</h3>
-            <p>
-              Explore compatible roommates recommended by RoomSync.
-            </p>
-          </div>
-
-          <div className="step-card">
-            <span className="step-number">03</span>
-            <h3>Connect and move in</h3>
-            <p>
-              Connect with people and find your ideal shared space.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer id="about">
-        <a href="#" className="logo footer-logo">
-          <span className="logo-icon">R</span>
-          RoomSync<span className="dot">.</span>
-        </a>
-
-        <p>Find your space. Find your people.</p>
-        <span>© 2026 RoomSync. All rights reserved.</span>
-      </footer>
-
-    </div>
+    <LandingPage
+      onLogin={() => setShowAuth(true)}
+    />
   );
 }
 

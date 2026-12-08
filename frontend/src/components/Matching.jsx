@@ -1,7 +1,7 @@
 
-
 import { useEffect, useState } from 'react';
 import API from '../services/api';
+import roomSyncLogo from '../assets/roomsync-logo.webp';
 import './Matching.css';
 
 function Matching({ onBack }) {
@@ -35,126 +35,203 @@ function Matching({ onBack }) {
   }, []);
 
   return (
-    <div className="matching-container">
+    <main className="matching-page">
 
-      {/* Header */}
-      <div className="matching-header">
-        <button onClick={onBack}>
-          ← Back to Dashboard
+      <header className="matching-topbar">
+        <button className="back-button" onClick={onBack}>
+          <span>←</span> Dashboard
         </button>
 
-        <h1>Find Your Roommate</h1>
+        <div className="matching-brand">
+  <img
+    src={roomSyncLogo}
+    alt="RoomSync - Every space blooms with the right company"
+  />
+</div>
+      </header>
 
-        <p>
-          Discover people who match your living preferences.
-        </p>
-      </div>
+      <section className="matching-intro">
+        <div>
+          <span className="matching-eyebrow">
+            ✿ YOUR ROOMMATE DISCOVERY
+          </span>
 
-      {/* Loading */}
-      {loading && (
-        <p className="matching-status">
-          Finding compatible roommates and generating AI insights...
-        </p>
-      )}
-
-      {/* Error */}
-      {error && (
-        <p className="matching-error">
-          {error}
-        </p>
-      )}
-
-      {/* No Matches */}
-      {!loading && !error && matches.length === 0 && (
-        <div className="no-matches">
-          <h2>No matches found yet!</h2>
+          <h1>
+            Find your perfect <span>match.</span>
+          </h1>
 
           <p>
-            Try again when more users with similar preferences
-            join RoomSync.
+            Explore compatible people and discover who
+            shares your lifestyle and living preferences.
+          </p>
+        </div>
+
+        {!loading && !error && matches.length > 0 && (
+          <div className="results-summary">
+            <strong>{matches.length}</strong>
+            <span>Compatible Matches</span>
+          </div>
+        )}
+      </section>
+
+      {loading && (
+        <div className="matching-state">
+          <div className="loading-spinner"></div>
+          <h3>Finding your compatible roommates</h3>
+          <p>
+            Analyzing preferences and generating AI insights...
           </p>
         </div>
       )}
 
-      {/* Matching Results */}
-      {!loading && !error && matches.length > 0 && (
-        <div className="matching-results">
+      {!loading && error && (
+        <div className="matching-state error-state">
+          <h3>Unable to load matches</h3>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            Try Again
+          </button>
+        </div>
+      )}
 
-          <h2>
-            {matches.length} Compatible Roommate(s) Found
-          </h2>
+      {!loading && !error && matches.length === 0 && (
+        <div className="matching-state empty-state">
+          <div className="empty-icon">⌂</div>
+          <h2>No matches found yet</h2>
+          <p>
+            More people will appear here as they join RoomSync
+            with compatible accommodation preferences.
+          </p>
+        </div>
+      )}
+
+      {!loading && !error && matches.length > 0 && (
+        <section className="matching-results">
+
+          <div className="results-heading">
+            <div>
+              <h2>Your compatible roommates</h2>
+              <p>
+                Compare preferences and understand your compatibility.
+              </p>
+            </div>
+
+            <span className="results-count">
+              {matches.length} results
+            </span>
+          </div>
 
           <div className="matching-grid">
 
             {matches.map((match) => (
-              <div className="match-card" key={match.user.id}>
+              <article
+                className="match-card"
+                key={match.user.id}
+              >
 
-                <div className="match-avatar">
-                  {match.user.fullName?.charAt(0).toUpperCase()}
+                <div className="match-profile-header">
+
+                  <div className="profile-info">
+                    <div className="match-avatar">
+                      {match.user.fullName?.charAt(0).toUpperCase()}
+                    </div>
+
+                    <div>
+                      <h3>{match.user.fullName}</h3>
+                      <span className="profile-subtitle">
+                        Potential Roommate
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="score-box">
+                    <strong>{match.compatibilityScore}%</strong>
+                    <span>Match</span>
+                  </div>
+
                 </div>
 
-                <h3>{match.user.fullName}</h3>
-
-                <div className="match-score">
-                  {match.compatibilityScore}% Match
+                <div className="score-progress">
+                  <div
+                    className="score-progress-fill"
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        Math.max(0, Number(match.compatibilityScore) || 0)
+                      )}%`
+                    }}
+                  ></div>
                 </div>
 
-                {/* AI Explanation */}
-                <div className="ai-insight">
-                  <h4>✦ AI Match Insights</h4>
+                <section className="ai-insight">
+                  <div className="section-title">
+                    <span className="section-icon ai-icon">✦</span>
+                    <h4>AI Match Insights</h4>
+                  </div>
 
                   <p>
                     {match.aiExplanation ||
                       'AI explanation is temporarily unavailable.'}
                   </p>
+                </section>
+
+                <div className="comparison-grid">
+
+                  {match.sharedPreferences?.length > 0 && (
+                    <section className="detail-section shared-section">
+                      <div className="section-title">
+                        <span className="section-icon shared-icon">✓</span>
+                        <h4>Shared Preferences</h4>
+                      </div>
+
+                      <ul>
+                        {match.sharedPreferences.map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {match.differences?.length > 0 && (
+                    <section className="detail-section difference-section">
+                      <div className="section-title">
+                        <span className="section-icon difference-icon">↔</span>
+                        <h4>Differences to Discuss</h4>
+                      </div>
+
+                      <ul>
+                        {match.differences.map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
                 </div>
 
-                {/* Shared Preferences */}
-                {match.sharedPreferences?.length > 0 && (
-                  <div className="match-details-section">
-                    <h4>✓ Shared Preferences</h4>
-
-                    <ul>
-                      {match.sharedPreferences.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Differences */}
-                {match.differences?.length > 0 && (
-                  <div className="match-details-section">
-                    <h4>↔ Differences to Discuss</h4>
-
-                    <ul>
-                      {match.differences.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Discussion Tips */}
                 {match.discussionTips?.length > 0 && (
-                  <div className="match-details-section">
-                    <h4>💡 Roommate Discussion Tips</h4>
+                  <section className="discussion-section">
+                    <div className="section-title">
+                      <span className="section-icon tips-icon">✧</span>
+                      <h4>Roommate Discussion Tips</h4>
+                    </div>
 
                     <ul>
                       {match.discussionTips.map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
                     </ul>
-                  </div>
+                  </section>
                 )}
 
-              </div>
+              </article>
             ))}
 
           </div>
-        </div>
+        </section>
       )}
-    </div>
+
+    </main>
   );
 }
 

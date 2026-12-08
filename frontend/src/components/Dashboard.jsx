@@ -1,5 +1,4 @@
 
-
 import { useEffect, useState } from 'react';
 import API from '../services/api';
 import './Dashboard.css';
@@ -26,9 +25,10 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
           user
         );
       } catch (err) {
+        setProfile(user || null);
         setError(
           err.response?.data?.message ||
-          'Unable to load your profile.'
+          'Unable to refresh your profile. Showing available account details.'
         );
       } finally {
         setLoading(false);
@@ -38,116 +38,287 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
     fetchProfile();
   }, [user]);
 
+  const displayName = profile?.fullName || user?.fullName || 'User';
+  const email = profile?.email || user?.email || '';
+
+  const initials = displayName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+
   if (loading) {
     return (
       <div className="dashboard-loading">
-        Loading dashboard...
+        <div className="dashboard-loader"></div>
+        <p>Preparing your RoomSync space...</p>
       </div>
     );
   }
 
   return (
-    <div className="dashboard-container">
+    <main className="dashboard-page">
 
-      {/* Dashboard Header */}
+      {/* Header */}
       <header className="dashboard-header">
-        <div>
-          <h1>
-            RoomSync<span>.</span>
-          </h1>
-          <p>Your personal living space dashboard</p>
+        <div className="dashboard-brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path
+              d="M8 29 L32 8 L56 29"
+              fill="none"
+              stroke="#F28C19"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M14 27 V54 H50 V27"
+              fill="none"
+              stroke="#124653"
+              strokeWidth="4"
+              strokeLinejoin="round"
+            />
+            <path d="M27 54 V37 H37 V54" fill="#E7B85B" />
+            <path
+              d="M10 51 C17 43 22 45 26 52 C19 56 14 56 10 51Z"
+              fill="#A8B99A"
+            />
+            <path
+              d="M54 51 C47 43 42 45 38 52 C45 56 50 56 54 51Z"
+              fill="#A8B99A"
+            />
+          </svg>
+
+          <span>
+            Room<span>Sync</span>
+          </span>
         </div>
 
-        <div className="dashboard-user">
-          Welcome, {profile?.fullName || user?.fullName || 'User'}
+        <div className="dashboard-header-right">
+          <div className="dashboard-user-chip">
+            <div className="dashboard-avatar">
+              {initials || 'U'}
+            </div>
+
+            <div className="dashboard-user-text">
+              <span>Signed in as</span>
+              <strong>{displayName}</strong>
+            </div>
+          </div>
 
           <button
             onClick={onLogout}
-            className="logout-btn"
+            className="dashboard-logout"
+            type="button"
           >
-            Log Out
+            Log Out <span aria-hidden="true">↗</span>
           </button>
         </div>
       </header>
 
-      {/* Error Message */}
-      {error && (
-        <p className="dashboard-error">
-          {error}
-        </p>
-      )}
+      <div className="dashboard-content">
 
-      {/* Welcome Section */}
-      <section className="dashboard-welcome">
-        <span className="dashboard-tag">
-          YOUR ROOMSYNC SPACE
-        </span>
+        {/* Error message */}
+        {error && (
+          <div className="dashboard-error" role="status">
+            {error}
+          </div>
+        )}
 
-        <h2>Find a place that feels like home.</h2>
+        {/* Welcome section */}
+        <section className="dashboard-welcome">
+          <div className="dashboard-welcome-copy">
+            <span className="dashboard-eyebrow">
+              <span className="dashboard-eyebrow-dot"></span>
+              YOUR ROOMSYNC SPACE
+            </span>
 
-        <p>
-          Manage your preferences and discover people
-          who match your lifestyle.
-        </p>
-      </section>
+            <h1>
+              Welcome home,
+              <br />
+              <span>{displayName.split(' ')[0]}.</span>
+            </h1>
 
-      {/* Dashboard Cards */}
-      <section className="dashboard-grid">
+            <p>
+              Your next chapter in shared living starts here.
+              Set your preferences and discover people who
+              fit your everyday lifestyle.
+            </p>
 
-        {/* Preferences Card */}
-        <div className="dashboard-card">
-          <span className="dashboard-icon">⚙️</span>
+            <button
+              className="dashboard-primary-btn"
+              onClick={onMatching}
+              type="button"
+            >
+              Find My Roommate <span aria-hidden="true">→</span>
+            </button>
+          </div>
 
-          <h3>My Preferences</h3>
+          {/* Decorative illustration */}
+          <div className="dashboard-welcome-art" aria-hidden="true">
+            <div className="dashboard-art-circle">
+              <div className="dashboard-art-house">
+                <svg viewBox="0 0 180 180">
+                  <path
+                    d="M25 83 L90 28 L155 83"
+                    fill="none"
+                    stroke="#F28C19"
+                    strokeWidth="9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+
+                  <path
+                    d="M42 77 V148 H138 V77"
+                    fill="#FFFCF7"
+                    stroke="#124653"
+                    strokeWidth="7"
+                    strokeLinejoin="round"
+                  />
+
+                  <path
+                    d="M77 148 V105 H103 V148"
+                    fill="#E7B85B"
+                  />
+
+                  <circle
+                    cx="113"
+                    cy="96"
+                    r="5"
+                    fill="#124653"
+                  />
+                </svg>
+              </div>
+
+              <span className="dashboard-art-flower flower-one">✿</span>
+              <span className="dashboard-art-flower flower-two">✿</span>
+              <span className="dashboard-art-leaf">❧</span>
+            </div>
+
+            <div className="dashboard-art-caption">
+              <span>✿</span>
+
+              <div>
+                <strong>A place to belong</strong>
+                <small>Make shared living feel like home.</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Dashboard actions heading */}
+        <section className="dashboard-section-heading">
+          <div>
+            <span className="dashboard-section-label">
+              GET STARTED
+            </span>
+
+            <h2>Make RoomSync yours.</h2>
+
+            <p>
+              Take the next step towards finding your ideal roommate.
+            </p>
+          </div>
+        </section>
+
+        {/* Dashboard cards */}
+        <section className="dashboard-actions">
+
+          {/* Preferences */}
+          <article className="dashboard-action-card preferences-card">
+            <div className="dashboard-card-top">
+              <div className="dashboard-action-icon">⌘</div>
+              <span className="dashboard-card-number">01</span>
+            </div>
+
+            <span className="dashboard-card-label">
+              YOUR LIVING STYLE
+            </span>
+
+            <h3>My Preferences</h3>
+
+            <p>
+              Share your budget, food habits, lifestyle and
+              living preferences so we can understand what
+              makes a space feel right for you.
+            </p>
+
+            <button onClick={onPreferences} type="button">
+              Set My Preferences <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          {/* Matching */}
+          <article className="dashboard-action-card matching-card">
+            <div className="dashboard-card-top">
+              <div className="dashboard-action-icon">✿</div>
+              <span className="dashboard-card-number">02</span>
+            </div>
+
+            <span className="dashboard-card-label">
+              MEET YOUR MATCH
+            </span>
+
+            <h3>Find Roommates</h3>
+
+            <p>
+              Explore AI-powered roommate recommendations
+              based on lifestyle compatibility, budget and
+              everyday living habits.
+            </p>
+
+            <button onClick={onMatching} type="button">
+              Explore Matches <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          {/* Profile summary */}
+          <article className="dashboard-action-card profile-card">
+            <div className="dashboard-card-top">
+              <div className="dashboard-action-icon profile-avatar">
+                {initials || 'U'}
+              </div>
+
+              <span className="dashboard-card-number">03</span>
+            </div>
+
+            <span className="dashboard-card-label">
+              YOUR ACCOUNT
+            </span>
+
+            <h3>My Profile</h3>
+
+            <p className="dashboard-profile-name">
+              {displayName}
+            </p>
+
+            <p className="dashboard-profile-email">
+              {email || 'No email available'}
+            </p>
+
+            <div className="dashboard-profile-status">
+              <span></span>
+              Account details loaded
+            </div>
+          </article>
+
+        </section>
+
+        {/* Footer */}
+        <footer className="dashboard-footer">
+          <span>
+            RoomSync <span>✿</span>
+          </span>
 
           <p>
-            Tell us about your ideal living arrangement.
+            Every space blooms with the right company.
           </p>
+        </footer>
 
-          <button onClick={onPreferences}>
-            Set Preferences →
-          </button>
-        </div>
-
-        {/* Matching Card */}
-        <div className="dashboard-card">
-          <span className="dashboard-icon">✦</span>
-
-          <h3>Find Roommates</h3>
-
-          <p>
-            Discover compatible people using RoomSync matching.
-          </p>
-
-          <button onClick={onMatching}>
-            Find Matches →
-          </button>
-        </div>
-
-        {/* Profile Card */}
-        <div className="dashboard-card">
-          <span className="dashboard-icon">👤</span>
-
-          <h3>My Profile</h3>
-
-          <p>
-            View your account and personal information.
-          </p>
-
-          <button
-            onClick={() => window.scrollTo({
-              top: 0,
-              behavior: 'smooth'
-            })}
-          >
-            View Profile ↑
-          </button>
-        </div>
-
-      </section>
-    </div>
+      </div>
+    </main>
   );
 }
 
 export default Dashboard;
-
