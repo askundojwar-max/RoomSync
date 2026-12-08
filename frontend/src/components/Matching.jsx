@@ -34,6 +34,17 @@ function Matching({ onBack }) {
     fetchMatches();
   }, []);
 
+  const getInitials = (name) => {
+    if (!name) return '?';
+
+    return name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join('');
+  };
+
   return (
     <main className="matching-page">
 
@@ -43,11 +54,11 @@ function Matching({ onBack }) {
         </button>
 
         <div className="matching-brand">
-  <img
-    src={roomSyncLogo}
-    alt="RoomSync - Every space blooms with the right company"
-  />
-</div>
+          <img
+            src={roomSyncLogo}
+            alt="RoomSync - Every space blooms with the right company"
+          />
+        </div>
       </header>
 
       <section className="matching-intro">
@@ -133,7 +144,15 @@ function Matching({ onBack }) {
 
                   <div className="profile-info">
                     <div className="match-avatar">
-                      {match.user.fullName?.charAt(0).toUpperCase()}
+                      {match.user.profilePhotoUrl ? (
+                        <img
+                          src={match.user.profilePhotoUrl}
+                          alt={`${match.user.fullName}'s profile`}
+                          className="match-avatar-image"
+                        />
+                      ) : (
+                        getInitials(match.user.fullName)
+                      )}
                     </div>
 
                     <div>
@@ -165,7 +184,7 @@ function Matching({ onBack }) {
 
                 <section className="ai-insight">
                   <div className="section-title">
-                    <span className="section-icon ai-icon">✦</span>
+                    <span className="section-icon ai-icon">✧</span>
                     <h4>AI Match Insights</h4>
                   </div>
 

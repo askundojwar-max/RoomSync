@@ -1,5 +1,4 @@
 
-
 import { useState } from 'react';
 import './App.css';
 
@@ -7,6 +6,7 @@ import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import Preferences from './components/Preferences';
 import Matching from './components/Matching';
+import Profile from './components/Profile';
 
 /* =====================================
    ROOMSYNC LOGO
@@ -63,7 +63,6 @@ function LandingPage({ onLogin }) {
   return (
     <div className="app" id="home">
 
-      {/* Navigation */}
       <nav className="navbar">
         <a href="#home" className="logo">
           <RoomSyncLogo />
@@ -93,9 +92,7 @@ function LandingPage({ onLogin }) {
         </div>
       </nav>
 
-      {/* Hero */}
       <section className="hero">
-
         <div className="hero-content">
 
           <div className="tag">
@@ -142,7 +139,6 @@ function LandingPage({ onLogin }) {
 
         </div>
 
-        {/* Hero Illustration */}
         <div className="hero-visual">
 
           <div className="visual-circle"></div>
@@ -199,7 +195,6 @@ function LandingPage({ onLogin }) {
         </div>
       </section>
 
-      {/* Brand Message */}
       <section className="brand-message">
         <span className="eyebrow">WELCOME TO ROOMSYNC</span>
 
@@ -213,7 +208,6 @@ function LandingPage({ onLogin }) {
         </p>
       </section>
 
-      {/* Features */}
       <section
         className="features-section"
         id="features"
@@ -292,7 +286,6 @@ function LandingPage({ onLogin }) {
         </div>
       </section>
 
-      {/* How It Works */}
       <section
         className="how-section"
         id="how-it-works"
@@ -346,7 +339,6 @@ function LandingPage({ onLogin }) {
         </div>
       </section>
 
-      {/* Call to Action */}
       <section className="cta-section">
 
         <span className="cta-flower">✿</span>
@@ -369,7 +361,6 @@ function LandingPage({ onLogin }) {
 
       </section>
 
-      {/* Footer */}
       <footer id="about">
 
         <a href="#home" className="logo footer-logo">
@@ -397,6 +388,7 @@ function LandingPage({ onLogin }) {
 function App() {
   const [showAuth, setShowAuth] = useState(false);
   const [user, setUser] = useState(null);
+  const [showProfile, setShowProfile] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
   const [showMatching, setShowMatching] = useState(false);
 
@@ -404,6 +396,17 @@ function App() {
     setUser(loggedInUser);
     setShowAuth(false);
   };
+
+  // Profile page
+  if (user && showProfile) {
+    return (
+      <Profile
+        user={user}
+        onBack={() => setShowProfile(false)}
+        onProfileUpdate={(updatedUser) => setUser(updatedUser)}
+      />
+    );
+  }
 
   // Preferences page
   if (user && showPreferences) {
@@ -428,12 +431,14 @@ function App() {
     return (
       <Dashboard
         user={user}
+        onProfile={() => setShowProfile(true)}
         onPreferences={() => setShowPreferences(true)}
         onMatching={() => setShowMatching(true)}
         onLogout={() => {
           localStorage.removeItem('roomsync_token');
 
           setUser(null);
+          setShowProfile(false);
           setShowPreferences(false);
           setShowMatching(false);
         }}

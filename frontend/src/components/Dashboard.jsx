@@ -3,7 +3,13 @@ import { useEffect, useState } from 'react';
 import API from '../services/api';
 import './Dashboard.css';
 
-function Dashboard({ user, onLogout, onPreferences, onMatching }) {
+function Dashboard({
+  user,
+  onLogout,
+  onPreferences,
+  onMatching,
+  onProfile
+}) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -40,6 +46,8 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
 
   const displayName = profile?.fullName || user?.fullName || 'User';
   const email = profile?.email || user?.email || '';
+  const profilePhotoUrl =
+    profile?.profilePhotoUrl || user?.profilePhotoUrl || '';
 
   const initials = displayName
     .trim()
@@ -96,16 +104,28 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
         </div>
 
         <div className="dashboard-header-right">
-          <div className="dashboard-user-chip">
+          <button
+            className="dashboard-user-chip"
+            onClick={onProfile}
+            type="button"
+            aria-label="Open my profile"
+          >
             <div className="dashboard-avatar">
-              {initials || 'U'}
+              {profilePhotoUrl ? (
+                <img
+                  src={profilePhotoUrl}
+                  alt="Your profile"
+                />
+              ) : (
+                initials || 'U'
+              )}
             </div>
 
             <div className="dashboard-user-text">
               <span>Signed in as</span>
               <strong>{displayName}</strong>
             </div>
-          </div>
+          </button>
 
           <button
             onClick={onLogout}
@@ -119,7 +139,6 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
 
       <div className="dashboard-content">
 
-        {/* Error message */}
         {error && (
           <div className="dashboard-error" role="status">
             {error}
@@ -273,11 +292,29 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
             </button>
           </article>
 
-          {/* Profile summary */}
-          <article className="dashboard-action-card profile-card">
+          {/* Profile */}
+          <article
+            className="dashboard-action-card profile-card"
+            onClick={onProfile}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onProfile();
+              }
+            }}
+          >
             <div className="dashboard-card-top">
               <div className="dashboard-action-icon profile-avatar">
-                {initials || 'U'}
+                {profilePhotoUrl ? (
+                  <img
+                    src={profilePhotoUrl}
+                    alt="Profile"
+                  />
+                ) : (
+                  initials || 'U'
+                )}
               </div>
 
               <span className="dashboard-card-number">03</span>
@@ -301,6 +338,13 @@ function Dashboard({ user, onLogout, onPreferences, onMatching }) {
               <span></span>
               Account details loaded
             </div>
+
+            <button
+              onClick={onProfile}
+              type="button"
+            >
+              View My Profile <span aria-hidden="true">→</span>
+            </button>
           </article>
 
         </section>

@@ -2,10 +2,18 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
-  headers: {
-    'Content-Type': 'application/json'
+  baseURL: 'http://localhost:5000/api'
+});
+
+// Set the correct content type based on the request data
+API.interceptors.request.use((config) => {
+  if (config.data instanceof FormData) {
+    config.headers.delete('Content-Type');
+  } else if (config.data && typeof config.data === 'object') {
+    config.headers.set('Content-Type', 'application/json');
   }
+
+  return config;
 });
 
 export default API;

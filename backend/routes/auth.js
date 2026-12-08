@@ -3,9 +3,36 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { PrismaClient } = require('@prisma/client');
+const multer = require('multer');
+
+const requireAuth = require('../middleware/authMiddleware');
+const { uploadProfilePhoto } = require('../services/supabaseStorage');
 
 const router = express.Router();
 const prisma = new PrismaClient();
+
+// Profile photo upload configuration
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 3 * 1024 * 1024
+  },
+  fileFilter: (req, file, callback) => {
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp'
+    ];
+
+    if (!allowedTypes.includes(file.mimetype)) {
+      return callback(
+        new Error('Only JPEG, PNG, and WebP images are allowed.')
+      );
+    }
+
+    callback(null, true);
+  }
+});
 
 // User Registration
 router.post('/register', async (req, res) => {
@@ -27,7 +54,9 @@ router.post('/register', async (req, res) => {
     }
 
     const existingUser = await prisma.user.findUnique({
-      where: { email: email.toLowerCase().trim() }
+      where: {
+        email: email.toLowerCase().trim()
+      }
     });
 
     if (existingUser) {
@@ -61,7 +90,8 @@ router.post('/register', async (req, res) => {
         id: user.id,
         fullName: user.fullName,
         email: user.email,
-        role: user.role
+        role: user.role,
+        profilePhotoUrl: user.profilePhotoUrl
       }
     });
 
@@ -126,7 +156,8 @@ router.post('/login', async (req, res) => {
         id: user.id,
         fullName: user.fullName,
         email: user.email,
-        role: user.role
+        role: user.role,
+        profilePhotoUrl: user.profilePhotoUrl
       }
     });
 
@@ -140,9 +171,8 @@ router.post('/login', async (req, res) => {
   }
 });
 
-
 // Get Logged-in User Profile
-router.get('/profile', require('../middleware/authMiddleware'), async (req, res) => {
+router.get('/profile', requireAuth, async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
       where: {
@@ -153,6 +183,7 @@ router.get('/profile', require('../middleware/authMiddleware'), async (req, res)
         fullName: true,
         email: true,
         role: true,
+        profilePhotoUrl: true,
         createdAt: true
       }
     });
@@ -164,7 +195,7 @@ router.get('/profile', require('../middleware/authMiddleware'), async (req, res)
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       message: 'Profile fetched successfully!',
       user
@@ -173,13 +204,70 @@ router.get('/profile', require('../middleware/authMiddleware'), async (req, res)
   } catch (error) {
     console.error('Profile error:', error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Could not fetch profile.'
     });
   }
 });
 
+// Upload or Update Profile Photo
+router.post(
+  '/profile/photo',
+  requireAuth,
+  (req, res, next) => {
+    upload.single('photo')(req, res, (error) => {
+      if (error) {
+        return res.status(400).json({
+          success: false,
+          message: error.message
+        });
+      }
 
+      next();
+    });
+  },
+  async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please select a profile photo.'
+        });
+      }
+
+      const uploadedPhoto = await uploadProfilePhoto(req.file);
+
+      const user = await prisma.user.update({
+        where: {
+          id: req.userId
+        },
+        data: {
+          profilePhotoUrl: uploadedPhoto.publicUrl
+        },
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          profilePhotoUrl: true
+        }
+      });
+
+      return res.json({
+        success: true,
+        message: 'Profile photo updated successfully!',
+        user
+      });
+
+    } catch (error) {
+      console.error('Profile photo upload error:', error.message);
+
+      return res.status(500).json({
+        success: false,
+        message: 'Could not upload profile photo.'
+      });
+    }
+  }
+);
 
 module.exports = router;

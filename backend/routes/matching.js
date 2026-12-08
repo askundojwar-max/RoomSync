@@ -1,5 +1,4 @@
 
-
 const express = require('express');
 const { PrismaClient } = require('@prisma/client');
 const authMiddleware = require('../middleware/authMiddleware');
@@ -8,6 +7,7 @@ const { buildKnowledgeContext } = require('../services/ragService');
 
 const router = express.Router();
 const prisma = new PrismaClient();
+
 // Notify n8n when roommate matches are generated
 const notifyN8n = async (matchCount) => {
   const webhookUrl = process.env.N8N_WEBHOOK_URL;
@@ -152,13 +152,11 @@ const generateMatchInsights = async (userPreference, matches) => {
       const yourPreferences = getSafePreferences(userPreference);
       const candidatePreferences = getSafePreferences(match.preference);
 
-      // Generate a query for relevant accommodation knowledge
       const ragQuery = buildRAGQuery(
         yourPreferences,
         candidatePreferences
       );
 
-      // Retrieve relevant knowledge from the RoomSync knowledge base
       const retrievedKnowledge = buildKnowledgeContext(ragQuery);
 
       return {
@@ -276,7 +274,8 @@ router.get('/', authMiddleware, async (req, res) => {
           select: {
             id: true,
             fullName: true,
-            email: true
+            email: true,
+            profilePhotoUrl: true
           }
         }
       }
@@ -339,10 +338,10 @@ router.get('/', authMiddleware, async (req, res) => {
       };
     });
 
-        // Trigger n8n automation
+    // Trigger n8n automation
     await notifyN8n(finalMatches.length);
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       message: 'Roommate matches fetched successfully!',
       totalMatches: finalMatches.length,
@@ -352,7 +351,7 @@ router.get('/', authMiddleware, async (req, res) => {
   } catch (error) {
     console.error('Matching error:', error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Could not fetch roommate matches.'
     });
